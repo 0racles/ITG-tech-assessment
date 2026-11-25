@@ -1,3 +1,145 @@
-.VehicleList {
+// Mobile-first styles matching mobile_view, tablet_view, and desktop_view.
+// Hex tokens keep colours predictable and avoid legacy linter/alpha quirks.
+$border-subtle: #e0e0e0;
+$border-accent: #111111;
+$ink-primary: #111111;
+$ink-secondary: #595959;
+$ink-muted: #6e6e6e;
+$surface-card: #ffffff;
+
+.vehicle-list {
   width: 100%;
+
+  &__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    border-bottom: 1px solid $border-subtle;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  &__empty-message {
+    color: $ink-secondary;
+    margin: 0;
+    padding: 24px 16px;
+  }
+}
+
+.vehicle-card {
+  align-items: stretch;
+  background-color: $surface-card;
+  display: flex;
+
+  // Left ~26% media column on mobile with full-height image fill
+  &__media {
+    flex: 0 0 26%;
+    overflow: hidden;
+  }
+
+  &__image {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px 16px;
+    text-align: left;
+  }
+
+  &__title {
+    color: $ink-primary;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+  }
+
+  &__price {
+    color: $ink-secondary;
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0 0 6px;
+  }
+
+  &__description {
+    color: $ink-muted;
+    font-size: .8125rem;
+    font-weight: 400;
+    line-height: 1.45;
+    margin: 0;
+  }
+}
+
+// Tablet: 2-column gapless grid with top media and centered bordered title
+@media (min-width: 768px) {
+
+  .vehicle-list {
+
+    &__items {
+      display: grid;
+      gap: 0;
+      grid-template-columns: repeat(2, 1fr);
+      padding: 0;
+    }
+
+    &__item {
+      border-bottom: 0;
+    }
+  }
+
+  .vehicle-card {
+    align-items: stretch;
+    flex-direction: column;
+
+    &__media {
+      flex: none;
+      width: 100%;
+    }
+
+    &__image {
+      height: auto;
+    }
+
+    &__body {
+      align-items: center;
+      flex: 1;
+      justify-content: flex-start;
+      padding: 20px 16px 14px;
+      text-align: center;
+    }
+
+    &__title {
+      border-bottom: 1px solid $border-accent;
+      border-top: 1px solid $border-accent;
+      display: inline-block;
+      margin: 0 0 10px;
+      padding: 6px 2px;
+    }
+
+    &__price {
+      margin: 0 0 8px;
+    }
+  }
+}
+
+// Desktop: 4-column gapless grid preserving the vertical card layout
+@media (min-width: 1024px) {
+
+  .vehicle-list__items {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
