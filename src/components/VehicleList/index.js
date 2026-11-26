@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import useData from './useData';
 import './style.scss';
+import VehicleModal from '../VehicleModal';
 
 /**
  * Renders the vehicle catalogue list.
@@ -9,6 +10,7 @@ import './style.scss';
  */
 export default function VehicleList() {
   const [loading, error, vehicles] = useData();
+  const [selectedVehicle, setSelectedVehicle] = useState(null);
 
   if (loading) {
     return (
@@ -46,34 +48,40 @@ export default function VehicleList() {
 
           return (
             <li key={vehicle.id || vehicle.apiUrl} className="vehicle-list__item">
-              <article className="vehicle-card">
-                <div className="vehicle-card__media">
+              <button
+                type="button"
+                className="vehicle-card"
+                onClick={() => setSelectedVehicle(vehicle)}
+                aria-label={`${displayName}, ${vehicle.price} — View vehicle details`}
+              >
+                <span className="vehicle-card__media">
                   {primaryMedia.url && (
                     <img
                       src={primaryMedia.url}
                       alt=""
+                      aria-hidden="true"
                       className="vehicle-card__image"
-                      loading="lazy"
                     />
                   )}
-                </div>
+                </span>
 
-                <div className="vehicle-card__body">
-                  <h2 className="vehicle-card__title">{displayName}</h2>
-                  <p className="vehicle-card__price">
-                    From
-                    {' '}
-                    {vehicle.price}
-                  </p>
+                <span className="vehicle-card__body">
+                  <span className="vehicle-card__title">{displayName}</span>
+                  <span className="vehicle-card__price">{vehicle.price}</span>
                   {vehicle.description && (
-                    <p className="vehicle-card__description">{vehicle.description}</p>
+                    <span className="vehicle-card__description">{vehicle.description}</span>
                   )}
-                </div>
-              </article>
+                </span>
+              </button>
             </li>
           );
         })}
       </ul>
+
+      <VehicleModal
+        vehicle={selectedVehicle}
+        onClose={() => setSelectedVehicle(null)}
+      />
     </div>
   );
 }

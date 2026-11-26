@@ -1,0 +1,115 @@
+// Modal styles using the same hex design tokens
+$modal-backdrop: #111111;
+$modal-surface: #ffffff;
+$modal-border: #e0e0e0;
+$modal-ink-primary: #111111;
+$modal-ink-secondary: #595959;
+
+.vehicle-modal-backdrop {
+  align-items: center;
+  background-color: rgba(17, 17, 17, .65);
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  left: 0;
+  padding: 16px;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 1000;
+}
+
+.vehicle-modal {
+  background-color: $modal-surface;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .25);
+  color: $modal-ink-primary;
+  max-height: 90vh;
+  max-width: 540px;
+  overflow-y: auto;
+  width: 100%;
+
+  &__header {
+    align-items: center;
+    border-bottom: 1px solid $modal-border;
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 20px;
+  }
+
+  &__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  &__close {
+    align-items: center;
+    background-color: $modal-surface;
+    border: 1px solid $modal-border;
+    color: $modal-ink-primary;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 1.25rem;
+    height: 36px;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+    width: 36px;
+
+    &:focus-visible {
+      outline: 2px solid $modal-ink-primary;
+      outline-offset: 2px;
+    }
+  }
+
+  &__body {
+    padding: 20px;
+  }
+
+  &__image {
+    display: block;
+    height: auto;
+    margin-bottom: 16px;
+    width: 100%;
+  }
+
+  &__price {
+    color: $modal-ink-secondary;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+
+  &__description {
+    color: $modal-ink-primary;
+    font-size: .9375rem;
+    line-height: 1.5;
+    margin: 0 0 16px;
+  }
+
+  &__specs {
+    border-top: 1px solid $modal-border;
+    margin: 0;
+  }
+
+  &__spec-row {
+    border-bottom: 1px solid $modal-border;
+    display: flex;
+    font-size: .875rem;
+    gap: 16px;
+    justify-content: space-between;
+    padding: 10px 0;
+  }
+
+  &__spec-term {
+    color: $modal-ink-secondary;
+    font-weight: 600;
+  }
+
+  &__spec-value {
+    color: $modal-ink-primary;
+    margin: 0;
+    text-align: right;
+  }
+}
